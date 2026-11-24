@@ -18,19 +18,19 @@ public class Usuario extends Entidad{
 	public static final String ERROR_EMAIL_INVALID = "El email no tiene un formato valido";
 	public static final int EMAIL_MAX_LENGHT = 255;
 	
-	private static final String ERROR_USERNAME_OBLIGATORIO = "El nombre de usuario es obligatorio";
-	private static final String ERROR_USERNAME_MAX_LONGITUD = "El nombre de usuario no puede superar %d cantidad de caracteres";
-	private static final int USERNAME_MAX_LENGHT = 50;
+	public static final String ERROR_USERNAME_OBLIGATORIO = "El nombre de usuario es obligatorio";
+	public static final String ERROR_USERNAME_MAX_LONGITUD = "El nombre de usuario no puede superar %d cantidad de caracteres";
+	public static final int USERNAME_MAX_LENGHT = 50;
 	
-	private static final String ERROR_PASSWORD_OBLIGATORIO = "La contraseña es obligatoria";
-	private static final String ERROR_PASSWORD_MAX_LONGITUD = "La contraseña no puede superar %d cantidad de caracteres";
-	private static final int PASSWORD_MAX_LENGHT = 255;
+	public static final String ERROR_PASSWORD_OBLIGATORIO = "La contraseña es obligatoria";
+	public static final String ERROR_PASSWORD_MAX_LONGITUD = "La contraseña no puede superar %d cantidad de caracteres";
+	public static final int PASSWORD_MAX_LENGHT = 255;
 	
-	private static final String ERROR_NAME_MAX_LONGITUD = "El nombre no puede superar %d cantidad de caracteres";
-	private static final int NAME_MAX_LENGHT = 100;
+	public static final String ERROR_NAME_MAX_LONGITUD = "El nombre no puede superar %d cantidad de caracteres";
+	public static final int NAME_MAX_LENGHT = 100;
 	
-	private static final String ERROR_LASTNAME_MAX_LONGITUD = "El apellido no puede superar %d cantidad de caracteres";
-	private static final int LASTNAME_MAX_LENGHT = 100;
+	public static final String ERROR_LASTNAME_MAX_LONGITUD = "El apellido no puede superar %d cantidad de caracteres";
+	public static final int LASTNAME_MAX_LENGHT = 100;
 	
 	@Column(name = "EMAIL")
 	private String email;
@@ -85,7 +85,7 @@ public class Usuario extends Entidad{
 	private void setUserName(String userName) {
 		if(ValidationUtils.isEmpty(userName)) {
 			throw new IllegalArgumentException(ERROR_USERNAME_OBLIGATORIO);
-		}else if(ValidationUtils.tieneMasDe(userName, EMAIL_MAX_LENGHT)) {
+		}else if(ValidationUtils.tieneMasDe(userName, USERNAME_MAX_LENGHT)) {
 			throw new IllegalArgumentException(String.format(ERROR_USERNAME_MAX_LONGITUD, USERNAME_MAX_LENGHT));
 		}
 		this.userName = userName;
