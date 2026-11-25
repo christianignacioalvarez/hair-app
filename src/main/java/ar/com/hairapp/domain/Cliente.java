@@ -19,8 +19,10 @@ public class Cliente extends Usuario{
 	@Column(name = "TELEFONO")
 	private int telefono;
 	
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-	@JoinColumn(name = "CLIENTE_ID", referencedColumnName = "ID", nullable = true)
+	/*@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "CLIENTE_ID", referencedColumnName = "ID", nullable = true)*/
+	
+	@OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Turno>turnos;
 	
 	//Solo para Hibernate
