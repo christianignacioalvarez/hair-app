@@ -1,0 +1,50 @@
+/* Estilos de la página de registro. Usa las variables definidas en styles.css */
+
+.link-lilac {
+  color: var(--lilac);
+  text-decoration: underline;
+}
+.link-lilac:hover { color: var(--paper); }
+
+.registro-page {
+  background: var(--ink);
+  background-image: radial-gradient(50rem 28rem at 90% -10%, rgba(124, 58, 237, .35), transparent 60%);
+  min-height: 100vh;
+  color: var(--paper);
+}
+
+.registro-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.registro-card {
+  width: 100%;
+  max-width: 34rem;
+  background: var(--ink-soft);
+  border: 1px solid rgba(196, 181, 253, .25);
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .45);
+}
+
+.registro-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin-bottom: .25rem;
+}
+.registro-sub { color: #b9b0cc; margin-bottom: 1.5rem; }
+
+.registro-card .form-control {
+  background: var(--ink);
+  border-color: rgba(196, 181, 253, .3);
+  color: var(--paper);
+}
+
+@media (max-width: 575.98px) {
+  .registro-card { padding: 1.5rem; }
+}

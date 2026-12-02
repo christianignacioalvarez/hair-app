@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/default}">
+<body>
+
+  <th:block layout:fragment="content">
+    <section class="registro-page">
+      <div class="registro-wrap">
+        <div class="registro-card">
+
+          <h1 class="registro-title" th:text="#{register.title}"></h1>
+          <p class="registro-sub" th:text="#{register.subtitle}"></p>
+
+          <!-- Mensaje de error enviado desde el controlador: model.addAttribute("error", "...") -->
+          <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+
+          <!--
+            Ajustá los name de los inputs a los campos de tu DTO / entidad.
+            Los id llevan prefijo "reg" porque el modal de login (en el layout)
+            ya usa #password y #username en esta misma página.
+          -->
+          <form id="registroForm" th:action="@{/registro}" method="post" novalidate>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="regNombre" class="form-label" th:text="#{register.firstname}"></label>
+                <input type="text" class="form-control" id="regNombre" name="nombre" autocomplete="given-name" required>
+                <div class="invalid-feedback" th:text="#{register.firstname.invalid}"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="regApellido" class="form-label" th:text="#{register.lastname}"></label>
+                <input type="text" class="form-control" id="regApellido" name="apellido" autocomplete="family-name" required>
+                <div class="invalid-feedback" th:text="#{register.lastname.invalid}"></div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label for="regEmail" class="form-label" th:text="#{register.email}"></label>
+              <input type="email" class="form-control" id="regEmail" name="email" autocomplete="email" required>
+              <div class="invalid-feedback" th:text="#{register.email.invalid}"></div>
+            </div>
+
+            <div class="mt-3">
+              <label for="regPassword" class="form-label" th:text="#{register.password}"></label>
+              <div class="input-group has-validation">
+                <input type="password" class="form-control" id="regPassword" name="password"
+                       autocomplete="new-password" minlength="8" required>
+                <button class="btn btn-toggle-pass" type="button" id="regTogglePass" th:aria-label="#{login.password.show}">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <div class="invalid-feedback" th:text="#{register.password.invalid}"></div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label for="regConfirmPassword" class="form-label" th:text="#{register.confirm}"></label>
+              <input type="password" class="form-control" id="regConfirmPassword" name="confirmPassword"
+                     autocomplete="new-password" required>
+              <div class="invalid-feedback" th:text="#{register.confirm.invalid}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-brand w-100 mt-4" th:text="#{register.submit}"></button>
+          </form>
+
+          <p class="text-center mt-4 mb-0 small">
+            <span th:text="#{register.haveaccount}"></span>
+            <a href="#" class="link-lilac" data-bs-toggle="modal" data-bs-target="#loginModal" th:text="#{register.login}"></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </th:block>
+
+  <!-- Script propio de esta vista: se inserta después de jQuery en el layout -->
+  <th:block layout:fragment="scripts">
+    <script th:src="@{/javascript/registro.js}"></script>
+  </th:block>
+
+</body>
+</html>

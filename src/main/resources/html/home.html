@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/default}">
+<body>
+
+  <th:block layout:fragment="content">
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <h1 class="hero-title" th:text="#{home.hero.title}"></h1>
+            <p class="hero-text" th:text="#{home.hero.text}"></p>
+            <div class="d-flex flex-wrap gap-3">
+              <a th:href="@{/registro}" class="btn btn-brand btn-lg" th:text="#{nav.register}"></a>
+              <button type="button" class="btn btn-outline-light btn-lg" data-bs-toggle="modal"
+                      data-bs-target="#loginModal" th:text="#{nav.login}"></button>
+            </div>
+          </div>
+
+          <!-- Agenda de ejemplo -->
+          <div class="col-lg-6">
+            <div class="agenda" th:aria-label="#{agenda.aria}">
+              <div class="agenda-head">
+                <span th:text="#{agenda.title}"></span>
+                <span class="agenda-count" id="agendaCount" th:text="#{agenda.count}"></span>
+              </div>
+              <ul class="agenda-list" id="agendaList">
+                <li class="slot">
+                  <time>10:00</time>
+                  <div><strong th:text="#{agenda.slot1.service}"></strong><small th:text="#{agenda.slot1.client}"></small></div>
+                  <span class="badge-state done" th:text="#{agenda.state.done}"></span>
+                </li>
+                <li class="slot">
+                  <time>11:30</time>
+                  <div><strong th:text="#{agenda.slot2.service}"></strong><small th:text="#{agenda.slot2.client}"></small></div>
+                  <span class="badge-state now" th:text="#{agenda.state.now}"></span>
+                </li>
+                <li class="slot">
+                  <time>14:00</time>
+                  <div><strong th:text="#{agenda.slot3.service}"></strong><small th:text="#{agenda.slot3.client}"></small></div>
+                  <span class="badge-state next" th:text="#{agenda.state.confirmed}"></span>
+                </li>
+                <li class="slot">
+                  <time>16:15</time>
+                  <div><strong th:text="#{agenda.slot4.service}"></strong><small th:text="#{agenda.slot4.client}"></small></div>
+                  <span class="badge-state next" th:text="#{agenda.state.confirmed}"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Funciones ===== -->
+    <section id="funciones" class="section">
+      <div class="container">
+        <h2 class="section-title" th:text="#{features.title}"></h2>
+        <p class="section-sub" th:text="#{features.subtitle}"></p>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature">
+              <i class="bi bi-calendar-check"></i>
+              <h3 th:text="#{features.appointments.title}"></h3>
+              <p th:text="#{features.appointments.text}"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature">
+              <i class="bi bi-people"></i>
+              <h3 th:text="#{features.clients.title}"></h3>
+              <p th:text="#{features.clients.text}"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature">
+              <i class="bi bi-brush"></i>
+              <h3 th:text="#{features.services.title}"></h3>
+              <p th:text="#{features.services.text}"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature">
+              <i class="bi bi-clock-history"></i>
+              <h3 th:text="#{features.history.title}"></h3>
+              <p th:text="#{features.history.text}"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cómo funciona ===== -->
+    <section id="como-funciona" class="section section-dark">
+      <div class="container">
+        <h2 class="section-title" th:text="#{how.title}"></h2>
+        <div class="row g-4 mt-2">
+          <div class="col-md-4">
+            <div class="step">
+              <span class="step-n">1</span>
+              <h3 th:text="#{how.step1.title}"></h3>
+              <p th:text="#{how.step1.text}"></p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step">
+              <span class="step-n">2</span>
+              <h3 th:text="#{how.step2.title}"></h3>
+              <p th:text="#{how.step2.text}"></p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step">
+              <span class="step-n">3</span>
+              <h3 th:text="#{how.step3.title}"></h3>
+              <p th:text="#{how.step3.text}"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </th:block>
+
+</body>
+</html>

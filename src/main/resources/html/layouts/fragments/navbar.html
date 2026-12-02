@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+  <!-- Fragment "nav": barra de navegación común a todas las vistas -->
+  <nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark site-nav fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand" th:href="@{/}">
+        <i class="bi bi-scissors"></i> <span th:text="#{app.title}"></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" th:aria-label="#{nav.toggle}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <!-- @{/#...} permite que los links funcionen también desde otras vistas -->
+          <li class="nav-item"><a class="nav-link" th:href="@{/#funciones}" th:text="#{nav.features}"></a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/#como-funciona}" th:text="#{nav.how}"></a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto" th:text="#{nav.contact}"></a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-outline-light" th:href="@{/registro}" th:text="#{nav.register}"></a>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#loginModal"
+                    th:text="#{nav.login}"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+</body>
+</html>

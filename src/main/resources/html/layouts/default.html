@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<!-- Head completo (meta, título, Bootstrap, fuentes y estilos) en el fragment -->
+<head th:replace="~{layouts/fragments/header.html :: head}"></head>
+
+<body>
+
+  <!-- Barra de navegación (fragment) -->
+  <nav th:replace="~{layouts/fragments/navbar.html :: nav}"></nav>
+
+  <!-- Contenido propio de cada vista -->
+  <main>
+    <th:block layout:fragment="content">
+      <!-- Lo reemplaza el fragment "content" de cada vista -->
+    </th:block>
+  </main>
+
+  <!-- ===== Pie de página (común a todas las vistas) ===== -->
+  <footer id="contacto" class="site-footer">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6">
+          <span class="brand"><i class="bi bi-scissors"></i> <span th:text="#{app.title}"></span></span>
+          <p class="mb-0 mt-2 footer-text" th:text="#{footer.address}"></p>
+        </div>
+        <div class="col-md-6 text-md-end footer-text">
+          <div><i class="bi bi-telephone"></i> <span th:text="#{footer.phone}"></span></div>
+          <div><i class="bi bi-envelope"></i> <span th:text="#{footer.email}"></span></div>
+        </div>
+      </div>
+      <hr>
+      <p class="footer-text small mb-0">
+        &copy; <span id="year"></span> <span th:text="#{app.title}"></span>. <span th:text="#{footer.rights}"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== Modal de inicio de sesión (disponible en todas las vistas) ===== -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content login-modal">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title fs-4" id="loginTitle" th:text="#{login.title}"></h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" th:aria-label="#{login.close}"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" th:action="@{/login}" method="post" novalidate>
+            <div class="mb-3">
+              <label for="username" class="form-label" th:text="#{login.username}"></label>
+              <input type="text" class="form-control" id="username" name="username" autocomplete="username" required>
+              <div class="invalid-feedback" th:text="#{login.username.invalid}"></div>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label" th:text="#{login.password}"></label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+                <button class="btn btn-toggle-pass" type="button" id="togglePass" th:aria-label="#{login.password.show}">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <div class="invalid-feedback" th:text="#{login.password.invalid}"></div>
+              </div>
+            </div>
+            <!-- data-error: mensaje que main.js puede leer con $('#loginError').data('error') -->
+            <div id="loginError" class="alert alert-danger d-none" role="alert" th:data-error="#{login.error.invalid}"></div>
+            <button type="submit" class="btn btn-brand w-100" th:text="#{login.submit}"></button>
+            <p class="text-center mt-3 mb-0 small">
+              <span th:text="#{login.noaccount}"></span>
+              <a th:href="@{/registro}" class="link-lilac" th:text="#{login.register}"></a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts comunes (fragment): jQuery, Bootstrap y main.js -->
+  <th:block th:replace="~{layouts/fragments/scripts.html :: scripts}"></th:block>
+
+  <!-- Scripts específicos de cada vista (se cargan después de los comunes) -->
+  <th:block layout:fragment="scripts"></th:block>
+</body>
+</html>
