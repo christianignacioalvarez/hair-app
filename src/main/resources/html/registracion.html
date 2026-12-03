@@ -21,7 +21,7 @@
             Los id llevan prefijo "reg" porque el modal de login (en el layout)
             ya usa #password y #username en esta misma página.
           -->
-          <form id="registroForm" th:action="@{/registro}" method="post" novalidate>
+          <form id="registroForm" th:object="${form}" th:action="@{/registro}" method="post" novalidate>
 
             <div class="row g-3">
               <div class="col-md-6">
@@ -38,7 +38,7 @@
 
             <div class="mt-3">
               <label for="regEmail" class="form-label" th:text="#{register.email}"></label>
-              <input type="email" class="form-control" id="regEmail" name="email" autocomplete="email" required>
+              <input type="email" th:field="*{email}" class="form-control" id="regEmail" name="email" autocomplete="email" required>
               <div class="invalid-feedback" th:text="#{register.email.invalid}"></div>
             </div>
 
