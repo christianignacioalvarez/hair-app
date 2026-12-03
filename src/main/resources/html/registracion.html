@@ -17,35 +17,29 @@
           <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
 
           <!--
-            Ajustá los name de los inputs a los campos de tu DTO / entidad.
+            th:object="${form}": el controlador tiene que agregar "form" al modelo en el GET.
+            Con th:field, Thymeleaf pone el name del input a partir del atributo del objeto,
+            por eso no hace falta escribir name="...". Los id propios se respetan.
             Los id llevan prefijo "reg" porque el modal de login (en el layout)
             ya usa #password y #username en esta misma página.
+            Campos en este orden: email, password, username, nombre, apellido.
+            Obligatorios: email, password, username. Opcionales: nombre y apellido.
           -->
           <form id="registroForm" th:object="${form}" th:action="@{/registro}" method="post" novalidate>
 
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="regNombre" class="form-label" th:text="#{register.firstname}"></label>
-                <input type="text" class="form-control" id="regNombre" name="nombre" autocomplete="given-name" required>
-                <div class="invalid-feedback" th:text="#{register.firstname.invalid}"></div>
-              </div>
-              <div class="col-md-6">
-                <label for="regApellido" class="form-label" th:text="#{register.lastname}"></label>
-                <input type="text" class="form-control" id="regApellido" name="apellido" autocomplete="family-name" required>
-                <div class="invalid-feedback" th:text="#{register.lastname.invalid}"></div>
-              </div>
-            </div>
-
-            <div class="mt-3">
+            <!-- 1. Email (obligatorio) -->
+            <div>
               <label for="regEmail" class="form-label" th:text="#{register.email}"></label>
-              <input type="email" th:field="*{email}" class="form-control" id="regEmail" name="email" autocomplete="email" required>
+              <input type="email" th:field="*{email}" class="form-control" id="regEmail"
+                     autocomplete="email" required>
               <div class="invalid-feedback" th:text="#{register.email.invalid}"></div>
             </div>
 
+            <!-- 2. Password (obligatorio) -->
             <div class="mt-3">
               <label for="regPassword" class="form-label" th:text="#{register.password}"></label>
               <div class="input-group has-validation">
-                <input type="password" class="form-control" id="regPassword" name="password"
+                <input type="password" th:field="*{password}" class="form-control" id="regPassword"
                        autocomplete="new-password" minlength="8" required>
                 <button class="btn btn-toggle-pass" type="button" id="regTogglePass" th:aria-label="#{login.password.show}">
                   <i class="bi bi-eye"></i>
@@ -54,11 +48,40 @@
               </div>
             </div>
 
+            <!-- Repetir contraseña: solo se valida en el navegador. No tiene name ni th:field, por lo que no se envía. -->
             <div class="mt-3">
               <label for="regConfirmPassword" class="form-label" th:text="#{register.confirm}"></label>
-              <input type="password" class="form-control" id="regConfirmPassword" name="confirmPassword"
+              <input type="password" class="form-control" id="regConfirmPassword"
                      autocomplete="new-password" required>
               <div class="invalid-feedback" th:text="#{register.confirm.invalid}"></div>
+            </div>
+
+            <!-- 3. Username (obligatorio) -->
+            <div class="mt-3">
+              <label for="regUsername" class="form-label" th:text="#{register.username}"></label>
+              <input type="text" th:field="*{userName}" class="form-control" id="regUsername"
+                     autocomplete="username" required>
+              <div class="invalid-feedback" th:text="#{register.username.invalid}"></div>
+            </div>
+
+            <!-- 4 y 5. Nombre y apellido (opcionales) -->
+            <div class="row g-3 mt-0">
+              <div class="col-md-6">
+                <label for="regNombre" class="form-label">
+                  <span th:text="#{register.firstname}"></span>
+                  <small class="text-secondary" th:text="#{register.optional}"></small>
+                </label>
+                <input type="text" th:field="*{nombre}" class="form-control" id="regNombre"
+                       autocomplete="given-name">
+              </div>
+              <div class="col-md-6">
+                <label for="regApellido" class="form-label">
+                  <span th:text="#{register.lastname}"></span>
+                  <small class="text-secondary" th:text="#{register.optional}"></small>
+                </label>
+                <input type="text" th:field="*{apellido}" class="form-control" id="regApellido"
+                       autocomplete="family-name">
+              </div>
             </div>
 
             <button type="submit" class="btn btn-brand w-100 mt-4" th:text="#{register.submit}"></button>

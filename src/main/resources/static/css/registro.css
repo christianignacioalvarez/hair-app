@@ -48,3 +48,7 @@
 @media (max-width: 575.98px) {
   .registro-card { padding: 1.5rem; }
 }
+
+.registro-card .form-control.is-invalid {
+  border-color: #f87171;
+}

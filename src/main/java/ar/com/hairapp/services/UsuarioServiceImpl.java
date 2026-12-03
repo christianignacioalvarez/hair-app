@@ -29,4 +29,11 @@ public class UsuarioServiceImpl implements UsuarioService {
 		}
 		return false;
 	}
+
+	@Override
+	public void registrar(String email, String password, String userName, String nombre, String apellido) {
+		Usuario user = new Usuario(email, password, userName, nombre, apellido);
+		
+		repositorio.save(user);
+	}
 }

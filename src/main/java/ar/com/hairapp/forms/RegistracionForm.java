@@ -7,19 +7,20 @@ public class RegistracionForm {
 	private String nombre;
 	private String apellido;
 	
-	private void setEmail(String email) {
+	
+	public void setEmail(String email) {
 		this.email = email;
 	}
-	private void setPassword(String password) {
+	public void setPassword(String password) {
 		this.password = password;
 	}
-	private void setUserName(String userName) {
+	public void setUserName(String userName) {
 		this.userName = userName;
 	}
-	private void setNombre(String nombre) {
+	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
-	private void setApellido(String apellido) {
+	public void setApellido(String apellido) {
 		this.apellido = apellido;
 	}
 	public String getEmail() {
