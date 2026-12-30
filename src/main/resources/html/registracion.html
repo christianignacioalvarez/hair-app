@@ -30,9 +30,9 @@
             <!-- 1. Email (obligatorio) -->
             <div>
               <label for="regEmail" class="form-label" th:text="#{register.email}"></label>
-              <input type="email" th:field="*{email}" class="form-control" id="regEmail"
-                     autocomplete="email" required>
-              <div class="invalid-feedback" th:text="#{register.email.invalid}"></div>
+              <input type="email" th:field="*{email}" th:class="'form-control' + ${#fields.hasErrors('email') ? ' is-invalid' : ''}" id="regEmail"
+                     autocomplete="email" required="required" th:maxlenght="${form.emailMaxLenght}">
+              <div id= "register-err" class="feedback invalid-feedback" th:if= "${#fields.hasErrors('email')}" th:errors="*{email}"></div>
             </div>
 
             <!-- 2. Password (obligatorio) -->

@@ -1,8 +1,8 @@
 $(function () {
 
   // Mostrar / ocultar contraseña
-  $('#togglePass').on('click', function () {
-    var $input = $('#password');
+  $('#regTogglePass').on('click', function () {
+    var $input = $('#regPassword');
     var visible = $input.attr('type') === 'text';
     $input.attr('type', visible ? 'password' : 'text');
     $(this).find('i').toggleClass('bi-eye bi-eye-slash');
@@ -21,7 +21,7 @@ $(function () {
       if ($input.attr('type') === 'email') {
         ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       }
-      if ($input.attr('id') === 'password') {
+      if ($input.attr('id') === 'regPassword') {
         ok = ok && $input.val().length >= 8;
       }
 
@@ -29,8 +29,8 @@ $(function () {
       if (!ok) valid = false;
     });
 
-    if ($('#password').val() !== $('#confirmPassword').val()) {
-      $('#confirmPassword').addClass('is-invalid');
+    if ($('#regPassword').val() !== $('#regConfirmPassword').val()) {
+      $('#regConfirmPassword').addClass('is-invalid');
       valid = false;
     }
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/default}">
+<body>
+
+  <th:block layout:fragment="content">
+    <section class="section section-dark">
+      <div class="container pt-4">
+
+        <h1 class="section-title mb-4" th:text="#{users.title}"></h1>
+
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle">
+            <thead>
+              <tr>
+                <th th:text="#{users.col.id}"></th>
+                <th th:text="#{users.col.email}"></th>
+                <th th:text="#{users.col.username}"></th>
+                <th th:text="#{users.col.firstname}"></th>
+                <th th:text="#{users.col.lastname}"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--
+                "listado" es el nombre con el que el controlador guardó la lista en el modelo
+                (LIST_ATTRIBUTE). En cada vuelta, "user" es un Usuario y ${user.email}
+                llama a su método getEmail().
+              -->
+              <tr th:each="user : ${listado}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.userName}"></td>
+                <td th:text="${user.nombre}"></td>
+                <td th:text="${user.apellido}"></td>
+              </tr>
+
+              <!-- Fila que se muestra solo si no hay usuarios -->
+              <tr th:if="${#lists.isEmpty(listado)}">
+                <td colspan="5" class="text-center text-secondary py-4" th:text="#{users.empty}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+  </th:block>
+
+</body>
+</html>

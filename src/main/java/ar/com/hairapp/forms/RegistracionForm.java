@@ -1,5 +1,7 @@
 package ar.com.hairapp.forms;
 
+import ar.com.hairapp.domain.Usuario;
+
 public class RegistracionForm {
 	private String email;
 	private String password;
@@ -39,5 +41,8 @@ public class RegistracionForm {
 		return apellido;
 	}
 	
+	public int getEmailMaxLenght() {
+		return Usuario.EMAIL_MAX_LENGHT;
+	}
 	
 }
